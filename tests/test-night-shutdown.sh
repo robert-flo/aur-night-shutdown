@@ -33,6 +33,7 @@ EOF
 chmod +x "$WORK/poweroff.sh" "$SCRIPT"
 
 check "el script existe y es ejecutable" test -x "$SCRIPT"
+# shellcheck disable=SC2016
 check "el script no hardcodea /home/<user>" bash -c '! grep -Fq "/home/" "$1"' _ "$SCRIPT"
 check "timer de apagado a las 23:45" grep -Fqx 'OnCalendar=*-*-* 23:45:00' "$REPO_ROOT/systemd/rf-night-shutdown.timer"
 check "aviso a las 23:30" grep -Fqx 'OnCalendar=*-*-* 23:30:00' "$REPO_ROOT/systemd/rf-night-warn15.timer"
