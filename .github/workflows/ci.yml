@@ -1,0 +1,19 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Lint and test
+        run: |
+          bash -n rf-night-shutdown tests/test-night-shutdown.sh
+          shellcheck rf-night-shutdown tests/test-night-shutdown.sh
+          bash tests/test-night-shutdown.sh
